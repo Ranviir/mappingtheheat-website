@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mapping the Heat • Coppell, TX</title>
+  <meta name="description" content="A student-built Arduino IR heat mapping project in Coppell, Texas. Methods, hardware, data, results, and recommendations." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Decorative backdrop -->
+  <div class="backdrop">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="top">
+    <div class="container header__row">
+      <a class="brand" href="#top">Mapping the Heat</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="nav">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#data">Data</a>
+        <a href="#results">Results</a>
+        <a href="#conclusion">Conclusions</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow">Coppell, Texas • Summer Study</span>
+        <h1>High-Resolution Thermal Mapping for Urban Heat Mitigation Insights</h1>
+        <p class="lead">
+          I engineered a portable IR sensing rig with an Arduino, measured surface temperatures at 10 mapped locations, and analyzed how materials amplify heat versus ambient air at <strong>8:00 AM</strong>, <strong>2:00 PM</strong>, and <strong>8:00 PM</strong>.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#data">Explore the Data</a>
+          <a class="btn btn--ghost" target="_blank" rel="noreferrer" href="https://cometmail-my.sharepoint.com/:x:/g/personal/dal899614_utdallas_edu/EVV62TP_ToRMp8Wb5EWI46MBNmIgHjipPdtA0APXpIv1Kg?e=uiKfBQ">Download Excel</a>
+        </div>
+        <p class="hint">Prefer the cloud? <a class="link" target="_blank" rel="noreferrer" href="https://docs.google.com/spreadsheets/d/10bmAk0Us0456Xl3gS0NeZGaADN7QHzPsSEqBlyI3XwM/edit?usp=sharing">Open Google Sheets</a></p>
+      </div>
+      <figure class="hero__media card">
+        <img src="IMG_7306.jpg" alt="Portable IR sensing rig on 3D-printed base" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="section" id="overview">
+    <div class="container">
+      <div class="section__header">
+        <span class="eyebrow">Overview</span>
+        <h2>Purpose & Scope</h2>
+        <p class="section__lead">
+          This project quantifies micro-scale Urban Heat Island effects by comparing air temperature with surface temperatures across diverse materials:
+          grass, asphalt, concrete, shaded asphalt, driveway, tree bark, metal grate, brick patio, roof tile, and wet surface.
+        </p>
+      </div>
+
+      <div class="grid grid--2">
+        <article class="card">
+          <h3>Objectives</h3>
+          <ul class="list">
+            <li>Identify neighborhood <strong>hotspots</strong> and cooling opportunities.</li>
+            <li>Build a reproducible, low-cost sensing platform and open dataset.</li>
+            <li>Share actionable recommendations with community.</li>
+          </ul>
+        </article>
+
+        <aside class="card stats">
+          <div class="stat">
+            <div class="stat__label">Locations</div>
+            <div class="stat__value">10</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Timepoints/Day</div>
+            <div class="stat__value">3</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Weeks Covered</div>
+            <div class="stat__value">16</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Seasons</div>
+            <div class="stat__value">2 Summers</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section class="section section--alt" id="method">
+    <div class="container">
+      <div class="section__header">
+        <span class="eyebrow">Methodology</span>
+        <h2>How the Study Was Conducted</h2>
+      </div>
+
+      <div class="grid grid--2">
+        <article class="card">
+          <ol class="steps">
+            <li><strong>Site Selection:</strong> 10 neighborhood locations spanning vegetation, pavement, structures, and metal/wet surfaces.</li>
+            <li><strong>Schedule:</strong> Three timepoints (08:00, 14:00, 20:00) over June–July for two summers.</li>
+            <li><strong>Measurements:</strong> Air temperature reference + per-spot surface temperature.</li>
+            <li><strong>Processing:</strong> Data cleaning, per-spot trend charts, combined comparison, summary statistics, and material grouping.</li>
+            <li><strong>Visualization:</strong> Tables, charts, and final recommendations.</li>
+          </ol>
+        </article>
+
+        <aside class="card">
+          <h3>Data Dictionary</h3>
+          <table class="table">
+            <thead><tr><th>Field</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td>Date</td><td>YYYY-MM-DD</td></tr>
+              <tr><td>Time</td><td>08:00, 14:00, 20:00 (local)</td></tr>
+              <tr><td>Air Temp (°F)</td><td>Ambient air temperature</td></tr>
+              <tr><td>Spots 1–10</td><td>Surface temperatures by location/material</td></tr>
+            </tbody>
+          </table>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hardware -->
+  <section class="section" id="hardware">
+    <div class="container">
+      <div class="section__header">
+        <span class="eyebrow">Hardware</span>
+        <h2>Build & Electronics</h2>
+      </div>
+
+      <div class="grid grid--3">
+        <article class="card">
+          <h3>Core Components</h3>
+          <ul class="list">
+            <li>Arduino Uno</li>
+            <li>MLX90614 IR Sensor</li>
+            <li>OLED Display (SSD1306, I²C)</li>
+            <li>Half-size breadboard & jumper wires</li>
+            <li>Portable power (9V barrel jack)</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Wiring Summary</h3>
+          <p><strong>I²C:</strong> MLX90614 + OLED share SDA→A4, SCL→A5. Power VCC→5V (or 3.3V per module), GND→GND.</p>
+          <p><strong>Power:</strong> 9V via barrel jack to onboard regulator (field use), USB for bench testing.</p>
+          <figure class="media">
+            <img src="schematic1.jpg" alt="Wiring diagram placeholder" width="300" height="175">
+                     </figure>
+        </article>
+
+        <article class="card">
+          <h3>Enclosure & Mount</h3>
+          <p>All components are mounted on a 3D-printed base using super glue for clean routing and serviceability. Sensor lens faces forward without obstruction.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data -->
+  <section class="section section--alt" id="data">
+    <div class="container">
+      <div class="section__header">
+        <span class="eyebrow">Dataset</span>
+        <h2>Download & Preview</h2>
+        <p class="section__lead">Two summers (June–July), 16 weeks, 3 timepoints/day across 10 spots. Includes per-spot charts, combined comparison, summary statistics, and material-group averages.</p>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn--primary" target="_blank" rel="noreferrer" href="https://cometmail-my.sharepoint.com/:x:/g/personal/dal899614_utdallas_edu/EVV62TP_ToRMp8Wb5EWI46MBNmIgHjipPdtA0APXpIv1Kg?e=uiKfBQ">Download Excel</a>
+        <a class="btn btn--ghost" target="_blank" rel="noreferrer" href="https://docs.google.com/spreadsheets/d/10bmAk0Us0456Xl3gS0NeZGaADN7QHzPsSEqBlyI3XwM/edit?usp=sharing">Open in Google Sheets</a>
+      </div>
+
+      <div class="grid grid--2 mt-lg">
+        <figure class="card">
+          <h3>Sample Spot Trend</h3>
+          <img src="spot_trend.jpg" alt="Spot trend chart" width ="450" height ="300">
+        </figure>
+
+        <figure class="card">
+          <h3>Season Comparison</h3>
+          <img src="seasoncomparison.jpg" alt="Season comparison chart" width ="450" height ="300">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="section" id="results">
+    <div class="container">
+      <div class="section__header">
+        <span class="eyebrow">Results</span>
+        <h2>Key Patterns & Quantitative Findings</h2>
+      </div>
+
+      <!-- Seasonal statement -->
+      <article class="card card--accent">
+        <h3>Seasonal Comparison</h3>
+        <p>Based on the 2:00 PM averages in the Seasonal Comparison chart, 2025 temperatures trend slightly lower than 2024 across most spots. All narrative and takeaways below reflect this updated finding.</p>
+      </article>
+
+      <div class="grid grid--3 mt-lg">
+        <article class="card">
+          <h3>Material Ranking (Hot → Cool)</h3>
+          <p>At peak (2 PM), materials typically rank: <strong>metal grate ≈ roof tile ≥ asphalt ≥ brick patio ≥ driveway ≥ concrete ≥ shaded asphalt ≥ tree bark ≥ grass ≥ wet surface</strong>. The exact order varies day-to-day, but metals and dark roofs consistently occupy the top tier.</p>
+        </article>
+        <article class="card">
+          <h3>Shade Impact</h3>
+          <p>Shaded asphalt runs about <strong>5–10 °F cooler</strong> than sun-exposed asphalt at 2 PM, aligning with expected reductions from radiative shading. Morning and evening gaps narrow to ~2–5 °F.</p>
+        </article>
+        <article class="card">
+          <h3>Vegetation Buffer</h3>
+          <p>Grass and tree bark remain the most stable and coolest surfaces, typically <strong>1–6 °F above air</strong> even at peak heat, indicating lower heat capacity/retention compared to built materials.</p>
+        </article>
+      </div>
+
+      <div class="grid grid--2 mt-lg">
+        <article class="card">
+          <h3>Diurnal Pattern</h3>
+          <p>Across all surfaces, temperatures rise from morning to afternoon and partially recover by evening. The <strong>asphalt and roof tile</strong> curves exhibit the largest midday spikes (+12–20 °F over air), while <strong>vegetation</strong> shows the smallest amplitude (+1–6 °F).</p>
+        </article>
+        <article class="card">
+          <h3>Variability & Outliers</h3>
+          <p>Metal grates show the most variability under clear skies (specular heating + airflow), occasionally exceeding typical pavement peaks. Wet surfaces track closer to air temperature, especially post-irrigation or rainfall.</p>
+        </article>
+      </div>
+
+      <article class="card mt-lg">
+        <h3>Takeaways Linked to Mitigation</h3>
+        <ul class="list">
+          <li><strong>Target hotspots</strong>: unshaded asphalt, driveways, roof tiles, and metal grates.</li>
+          <li><strong>Prioritize shade</strong> where people walk/play; expect ~5–10 °F reductions on dark pavements at peak.</li>
+          <li><strong>Lighten surfaces</strong> (coatings/materials) to cut mid-day spikes by ~5–8 °F on average.</li>
+          <li><strong>Expand vegetation</strong> and permeable/wettable areas to buffer extremes and evening residual heat.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Conclusions -->
+<section class="section section--alt" id="conclusion">
+  <div class="container">
+    <div class="section__header">
+      <span class="eyebrow">Conclusions</span>
+      <h2>Practical Recommendations</h2>
+    </div>
+
+    <div class="grid grid--2">
+      <article class="card">
+	<h3>Recommendations</h3>
+        <ul class="list">
+          <li>Focus on <strong>unshaded pavements and roofs</strong> for near-term cooling wins.</li>
+          <li>Deploy <strong>shade</strong> (trees, sails) in routes with high afternoon use.</li>
+          <li>Adopt <strong>high-albedo</strong> materials/coatings for driveways and patios.</li>
+          <li>Increase <strong>vegetation/permeable</strong> surfaces to reduce heat storage and evening warmth.</li>
+        </ul>
+      </article>
+
+      <!-- Embedded Google My Maps -->
+      <figure class="card card--map">
+  <h3 style="margin-top:0">Neighborhood Map (10 Spots)</h3>
+  <div class="map-embed">
+    <iframe
+      src="https://www.google.com/maps/d/u/0/embed?mid=1FzfpGyH3Xsq6F64yoeooACaprgBd3r0&ehbc=2E312F"
+      loading="lazy"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </div>
+  <figcaption class="hint">
+    Interactive Google My Map. <a href="https://www.google.com/maps/d/u/0/edit?mid=1FzfpGyH3Xsq6F64yoeooACaprgBd3r0&usp=sharing" target="_blank" rel="noreferrer">Open in new tab</a>.
+  </figcaption>
+</figure>
+
+    </div>
+  </div>
+</section>
+
+
+  
+  <!-- About -->
+<section class="section section--alt" id="about">
+  <div class="container">
+    <div class="section__header">
+      <span class="eyebrow">About</span>
+      <h2>Project & Credits</h2>
+    </div>
+
+    <div class="grid grid--2">
+      <article class="card">
+        <p>
+          This project focused on mechanical engineering and environmental tech. I designed and built the device, conducted the study, and created the analysis and this website. All source files and data are available on request.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="Methods PDF.pdf" target="_blank" rel="noreferrer">📄 Download Methods PDF</a>
+        </div>
+      </article>
+
+      <aside class="card">
+        <h3>Materials Used</h3>
+        <ul class="list">
+          <li>Arduino Uno + USB cable</li>
+          <li>Adafruit MLX90614 IR Sensor (I²C)</li>
+          <li>Adafruit SSD1306 OLED (I²C)</li>
+          <li>Breadboard, jumper wires, super glue</li>
+          <li>9V battery + barrel jack </li>
+          <li>3D-printed base</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Contact -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section__header">
+      <span class="eyebrow">Contact</span>
+      <h2>Get in Touch</h2>
+      <p class="hint">Send me a message directly from this page.</p>
+    </div>
+
+    <form id="contact-form" class="card contact-form" action="https://formspree.io/f/myzplwrj" method="POST">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required placeholder="Your name" />
+        </div>
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input id="email" name="_replyto" type="email" required placeholder="you@example.com" />
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" required placeholder="How can I help?"></textarea>
+      </div>
+
+     
+      <input type="hidden" name="_subject" value="Inquiry from Heat Mapping Website" />
+     
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+      <div class="btn-row">
+        <button class="btn btn--primary" type="submit">Send Message</button>
+        <button class="btn btn--ghost" type="reset">Clear</button>
+      </div>
+
+      <!-- Inline feedback messages -->
+      <p id="form-status" class="hint" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <span>© <span id="year"></span> Mapping the Heat</span>
+      <span>Coppell, TX</span>
+    </div>
+  </footer>
+
+  <script>
+    // dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // mobile nav
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.nav');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('nav--open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // smooth scroll for older browsers
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        if(id.length > 1){
+          e.preventDefault();
+          document.querySelector(id).scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+  </script>
+
+	<script>
+  const form = document.getElementById('contact-form');
+  const statusEl = document.getElementById('form-status');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    statusEl.textContent = 'Sending...';
+
+    try {
+      const data = new FormData(form);
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        form.reset();
+        statusEl.textContent = 'Thanks! Your message has been sent.';
+      } else {
+        const json = await res.json().catch(()=>({}));
+        statusEl.textContent = (json.errors && json.errors[0]?.message) || 'Something went wrong. Please try again.';
+      }
+    } catch {
+      statusEl.textContent = 'Network error. Please try again.';
+    }
+  });
+</script>
+
+	
+</body>
+</html>
